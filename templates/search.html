@@ -1,0 +1,93 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Outfits Start -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <!-- Section Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">✨ Our Latest Outfits</h2>
+      <p class="text-muted">Trendy styles at the best prices – grab yours before stock runs out!</p>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4">
+  {% for i in pr %}
+  <div class="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="card product-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
+
+      <!-- Image -->
+      <div class="position-relative" style="height: 395px; overflow: hidden;">
+        <a href="{{ i.get_url }}">
+          <img src="{{ i.img.url }}" class="card-img-top w-100 h-100" alt="{{ i.name }}" style="object-fit: cover; object-position: center;">
+        </a>
+        <span class="badge bg-primary position-absolute top-0 start-0 m-2 px-3 py-2 rounded-pill shadow">
+          {{ i.name }}
+        </span>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body text-center d-flex flex-column justify-content-between">
+        <div>
+          <h5 class="card-title fw-semibold text-dark">{{ i.desc }}</h5>
+          <p class="text-muted mb-1">💰 <strong>{{ i.price }} Rs</strong></p>
+          <p class="small text-danger mb-2">⚡ Only {{ i.stock }} left</p>
+
+          <!-- Star Ratings -->
+          <div class="mb-2">
+            {% for _ in "12345" %}
+              <small class="fa fa-star text-warning"></small>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Button -->
+        <a class="btn btn-primary btn-sm px-4 rounded-pill mt-2" href="{{ i.get_url }}">
+          View Details
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+</section>
+<!-- Outfits End -->
+
+
+<!-- Custom CSS -->
+<style>
+  /* Card Hover */
+  .product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Image Styling */
+  .product-card img {
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Button Hover */
+  .product-card .btn {
+    transition: background-color 0.3s, transform 0.2s;
+  }
+
+  .product-card .btn:hover {
+    background-color: #0d6efd;
+    transform: scale(1.05);
+  }
+</style>
+
+{% endblock %}

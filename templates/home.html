@@ -1,0 +1,103 @@
+<!-- Header Start -->
+<head>{% load static %}
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- Animate & Owl Carousel -->
+<link href="{% static 'hm/lib/animate/animate.min.css' %}" rel="stylesheet">
+<link href="{% static 'hm/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link href="{% static 'hm/css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- WOW, Easing, OwlCarousel -->
+<script src="{% static 'hm/lib/wow/wow.min.js' %}"></script>
+<script src="{% static 'hm/lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'hm/lib/waypoints/waypoints.min.js' %}"></script>
+<script src="{% static 'hm/lib/counterup/counterup.min.js' %}"></script>
+<script src="{% static 'hm/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+
+<!-- Custom JS -->
+<script src="{% static 'hm/js/main.js' %}"></script>
+
+</body>
+<div class="container-fluid bg-dark text-light px-0">
+    <div class="row gx-0">
+        <!-- Logo Left -->
+        <div class="col-lg-3 bg-dark d-none d-lg-flex align-items-center justify-content-center">
+            <a href="index.html" class="navbar-brand m-0">
+                <h1 class="m-0 text-primary text-uppercase">Hiphop</h1>
+            </a>
+        </div>
+
+        <!-- Right Section -->
+        <div class="col-lg-9">
+            <!-- Top Info Bar -->
+            <div class="row gx-0 bg-black text-light d-none d-lg-flex">
+                <div class="col-lg-7 px-4 d-flex align-items-center">
+                    <div class="me-4">
+                        <i class="fa fa-envelope text-primary me-2"></i>
+                        <span>support@hiphop.com</span>
+                    </div>
+                    <div>
+                        <i class="fa fa-phone-alt text-primary me-2"></i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                </div>
+                <div class="col-lg-5 px-4 text-end">
+                    <div class="d-inline-flex align-items-center">
+                        <a class="me-3 text-light" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="me-3 text-light" href="#"><i class="fab fa-twitter"></i></a>
+                        <a class="me-3 text-light" href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="me-3 text-light" href="#"><i class="fab fa-instagram"></i></a>
+                        <a class="text-light" href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5">
+                <a href="index.html" class="navbar-brand d-lg-none">
+                    <h1 class="m-0 text-primary text-uppercase">Hiphop</h1>
+                </a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav me-auto py-0">
+                        <a href="/" class="nav-item nav-link active">Home</a>
+                        <a href="{% url 'login' %}" class="nav-item nav-link">Login</a>
+                        <a href="{% url 'register' %}" class="nav-item nav-link">Register</a>
+                        <a href="{% url 'cartDetails' %}" class="nav-item nav-link">
+                            <i class="fa fa-shopping-cart me-1" style="font-size:18px;"></i>
+                            <span class="badge bg-primary">{{ itc }}</span>
+                        </a>
+                    </div>
+
+                    <!-- Search Form -->
+                    <form class="d-flex" action="{% url 'search' %}" method="get">
+                        <input class="form-control me-2" type="search" name="q" placeholder="Search..." aria-label="Search">
+                        <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+
+{% block content %}
+{% endblock %}

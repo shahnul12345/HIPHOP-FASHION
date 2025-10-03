@@ -1,0 +1,76 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="card shadow rounded">
+        <div class="row g-0">
+
+            <!-- Cart Items -->
+            <div class="col-lg-8 p-4 bg-white">
+                <h4 class="mb-4"><b>Shopping Cart</b></h4>
+
+                {% if ci %}
+                    {% for item in ci %}
+                        <div class="row align-items-center border-bottom py-3">
+                            <div class="col-2">
+                                <img src="{{ item.prodt.img.url }}" class="img-fluid rounded" alt="{{ item.prodt.name }}">
+                            </div>
+                            <div class="col-4">
+                                <div class="text-muted">ID: {{ item.prodt.id }}</div>
+                                <div>{{ item.prodt.name }}</div>
+                            </div>
+                            <div class="col-2 d-flex align-items-center">
+                                <a href="{% url 'cart_decrement' item.prodt.id %}" class="btn btn-sm btn-outline-secondary me-1">-</a>
+                                <span class="px-2">{{ item.quan }}</span>
+                                <a href="{% url 'addcart' item.prodt.id %}" class="btn btn-sm btn-outline-secondary ms-1">+</a>
+                            </div>
+                            <div class="col-2 text-end">
+                                ₹{{ item.prodt.price }}
+                            </div>
+                            <div class="col-2 text-end">
+                                <a href="{% url 'remove' item.prodt.id %}" class="text-danger">Remove</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>Your cart is empty.</p>
+                {% endif %}
+            </div>
+
+            <!-- Summary Section -->
+            <div class="col-lg-4 p-4 bg-light rounded-end">
+                <h5><b>Summary</b></h5>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Items:</span>
+                    <span>{{ cn }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal:</span>
+                    <span>₹{{ t }}</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Shipping</label>
+                    <select class="form-select">
+                        <option>Standard Delivery - ₹50.00</option>
+                    </select>
+                </div>
+                <div class="d-flex justify-content-between fw-bold mb-3">
+                    <span>Total:</span>
+                    <span>₹{{ t|add:"50" }}</span>
+                </div>
+
+                <!-- Checkout Button -->
+                {% url 'checkout' as checkout_url %}
+                {% if checkout_url %}
+                    <a href="{{ checkout_url }}" class="btn btn-dark w-100 py-2">CHECKOUT</a>
+                {% else %}
+                    <button class="btn btn-dark w-100 py-2" disabled>CHECKOUT (Coming Soon)</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
